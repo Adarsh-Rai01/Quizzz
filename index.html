@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kon Jeetega ₹20 – An interactive quiz game-show experience. Answer questions, beat the quiz, and prove your knowledge to win!">
+  <title>Kon Jeetega ₹20 – Interactive Quiz App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══════════════ OPENING OVERLAY ═══════════════ -->
+  <div id="intro-overlay" class="intro-overlay">
+    <div class="intro-content">
+      <h1 class="intro-title" id="intro-title">Kon Jeetega ₹20</h1>
+      <div class="intro-subtitle">The Ultimate Quiz Challenge</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ QUIZ SECTION / COMPONENT ═══════════════ -->
+  <section id="quiz-section" class="quiz-section">
+
+    <!-- Ambient background shapes -->
+    <div class="ambient-bg">
+      <div class="ambient-shape shape-1"></div>
+      <div class="ambient-shape shape-2"></div>
+      <div class="ambient-shape shape-3"></div>
+    </div>
+
+    <!-- ── LANDING SCREEN ── -->
+    <div id="landing-screen" class="screen landing-screen">
+      <div class="glass-card landing-card">
+        <div class="landing-badge">🏆 QUIZ CHALLENGE</div>
+        <h1 class="landing-title" id="landing-title">Kon Jeetega <span class="highlight">₹20</span></h1>
+        <p class="landing-description">
+          Think you're smart enough to win ₹20?<br>
+          Answer the questions, beat the quiz, and prove your knowledge.
+          Every correct answer takes you one step closer to becoming the ultimate <strong>₹20 champion</strong>.
+        </p>
+        <button id="start-btn" class="btn btn-primary btn-large" onclick="startQuiz()">
+          <span class="btn-icon">▶</span> Start Quiz
+        </button>
+        <div class="landing-footer">10 Questions • Multiple Choice • Instant Feedback</div>
+      </div>
+    </div>
+
+    <!-- ── QUIZ SCREEN ── -->
+    <div id="quiz-screen" class="screen quiz-screen hidden">
+      <div class="glass-card quiz-card">
+        <!-- Top bar: progress + lifelines -->
+        <div class="quiz-topbar">
+          <div class="question-counter" id="question-counter">Question 1 of 10</div>
+          <div class="score-display" id="score-display">Score: 0 / 0</div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+        </div>
+
+        <!-- Question -->
+        <div class="question-area" id="question-area">
+          <h2 class="question-text" id="question-text"></h2>
+        </div>
+
+        <!-- Options -->
+        <div class="options-container" id="options-container"></div>
+
+        <!-- Feedback -->
+        <div class="feedback-area hidden" id="feedback-area">
+          <div class="feedback-message" id="feedback-message"></div>
+        </div>
+
+        <!-- Next button -->
+        <button id="next-btn" class="btn btn-primary btn-next hidden" onclick="nextQuestion()">
+          Next Question <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── RESULTS SCREEN ── -->
+    <div id="results-screen" class="screen results-screen hidden">
+      <div class="glass-card results-card">
+        <div class="results-icon" id="results-icon">🏆</div>
+        <h2 class="results-title">Quiz Completed!</h2>
+
+        <div class="results-stats">
+          <div class="stat-item stat-correct">
+            <div class="stat-value" id="correct-count">0</div>
+            <div class="stat-label">Correct Answers</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item stat-wrong">
+            <div class="stat-value" id="wrong-count">0</div>
+            <div class="stat-label">Wrong Answers</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item stat-score">
+            <div class="stat-value" id="final-score">0%</div>
+            <div class="stat-label">Final Score</div>
+          </div>
+        </div>
+
+        <!-- Score ring -->
+        <div class="score-ring-container">
+          <svg class="score-ring" viewBox="0 0 120 120">
+            <circle class="score-ring-bg" cx="60" cy="60" r="52" />
+            <circle class="score-ring-fill" id="score-ring-fill" cx="60" cy="60" r="52" />
+          </svg>
+          <div class="score-ring-text" id="score-ring-text">0%</div>
+        </div>
+
+        <p class="result-message" id="result-message"></p>
+
+        <button id="restart-btn" class="btn btn-primary btn-large" onclick="restartQuiz()">
+          <span class="btn-icon">🔄</span> Play Again
+        </button>
+      </div>
+    </div>
+
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
